@@ -35,3 +35,19 @@ Output: 2
 
 **Approach**: Using recursive DFS to calculate depth of left and right subtrees, then return max + 1.
 Runtime: 0 ms (Beats 100.00%)
+
+## 3. Same Tree
+Given the roots of two binary trees p and q, write a function to check if they are the same or not.
+
+Two binary trees are considered the same if they are structurally identical, and the nodes have the same value.
+
+Example 1:
+Input: p = [1,2,3], q = [1,2,3]
+Output: true
+
+Example 2:
+Input: p = [1,2], q = [1,null,2]
+Output: false
+
+**Approach**: Three recursive checks - both null (true), one null (false), values differ (false). Then recursively verify left AND right subtrees match.
+Runtime: 0 ms (Beats 100.00%)

@@ -1,0 +1,57 @@
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+
+// 💡 The Logic: Three Conditions for "Sameness"
+// For two trees to be identical, three things must be true at every single step:
+//
+// 1. Structure: Both nodes must either exist or both must be null.
+// 2. Value: If they exist, their values (val) must be equal.
+// 3. Children: Their left subtrees must be identical AND their right subtrees must be identical.
+//
+// 🛠️ The Approach
+// You can break this down into specific logical checks that the recursion will follow:
+//
+// Base Case 1 (Success): If both p and q are null, you've reached the end of a branch 
+// on both trees simultaneously. This is a match! Return true.
+//
+// Base Case 2 (Failure): If one node is null but the other is not, the structures are 
+// different. Return false.
+//
+// Value Check: If the values of the current nodes are different (p.val != q.val), 
+// they aren't the same. Return false.
+//
+// Recursive Step: If the current nodes match, "ask" the left and right children to 
+// check themselves.
+//
+// Time Complexity: O(n) where n is the number of nodes in the smaller tree
+// Space Complexity: O(h) where h is the height (recursion stack)
+
+class Solution {
+    public boolean isSameTree(TreeNode p, TreeNode q) {
+        if(p==null && q==null){
+            return true;
+        }
+        if (p==null || q==null){
+            return false;
+        }
+        if(p.val!=q.val){
+            return false;
+        }
+        return isSameTree(p.left,q.left) && isSameTree(p.right,q.right);
+
+        
+    }
+}
